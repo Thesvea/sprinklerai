@@ -37,7 +37,13 @@ export default function Home() {
 
       const data = (await res.json()) as ChatMessage;
       setMessages([...newMessages, data]);
-    } catch (e: any) {
+    } catch (e: unknown) {
+  const message = e instanceof Error ? e.message : "okänt fel";
+  setMessages([
+    ...newMessages,
+    { role: "assistant", content: "Tyvärr, ett fel uppstod: " + message },
+  ]);
+}
       setMessages([
         ...newMessages,
         { role: "assistant", content: "Tyvärr, ett fel uppstod: " + (e?.message ?? "okänt fel") },
