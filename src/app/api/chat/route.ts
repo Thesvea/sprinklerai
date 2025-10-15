@@ -31,13 +31,17 @@ export async function POST(req: Request) {
       ],
     });
 
-    const reply = completion.choices?.[0]?.message ?? { role: "assistant", content: "Jag kunde inte generera ett svar." };
+    const reply =
+      completion.choices?.[0]?.message ?? {
+        role: "assistant",
+        content: "Jag kunde inte generera ett svar.",
+      };
+
     return NextResponse.json(reply);
   } catch (err: unknown) {
-  const error = err instanceof Error ? err.message : "Server error";
-  return NextResponse.json({ error }, { status: 500 });
-}
-    console.error(err);
-    return NextResponse.json({ error: err?.message ?? "Server error" }, { status: 500 });
+    const error =
+      err instanceof Error ? err.message : "Okänt serverfel.";
+    console.error(error);
+    return NextResponse.json({ error }, { status: 500 });
   }
 }
