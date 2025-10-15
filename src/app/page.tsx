@@ -108,4 +108,23 @@ export default function Home() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
-            className="fle
+            className="flex-1 border p-3 rounded-xl"
+            placeholder='Skriv t.ex. "Vad gäller för torrör i ouppvärmda utrymmen?"'
+          />
+          <button
+            onClick={sendMessage}
+            disabled={loading}
+            className="px-5 py-3 rounded-xl bg-blue-600 text-white disabled:opacity-60"
+          >
+            Skicka
+          </button>
+        </div>
+
+        <footer className="text-xs text-gray-500 text-center">
+          Obs: Denna fas använder allmän kunskap i modellen, inte uppladdade
+          dokument än.
+        </footer>
+      </div>
+    </main>
+  );
+}
